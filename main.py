@@ -18,7 +18,7 @@ TELEGRAM_TOKEN = "9251763345:AAHiyshbAKzKGL322e_QgK4zD53lNQUyhoQ"
 TELEGRAM_CHAT_ID = "6502472365"
 
 BATAS_SUHU = 32.0              # °C
-BATAS_HUM = 85.0               # %
+BATAS_HUM = 70.0               # %
 
 INTERVAL_TELEGRAM = 60         # detik, notifikasi Telegram berkala
 INTERVAL_THINGSPEAK = 20       # detik (ThingSpeak gratis minimal 15 detik)
