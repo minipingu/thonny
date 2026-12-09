@@ -31,8 +31,8 @@ ULANG_TEKS = 1                 # berapa kali teks berjalan diputar di awal
 HANYA_ADAPTOR = True           # True = teks hanya tampil jika TIDAK tersambung ke laptop
 
 sensor = dht.DHT11(Pin(17, Pin.IN, Pin.PULL_UP))
-led_hijau = Pin(14, Pin.OUT)
-led_merah = Pin(15, Pin.OUT)
+led_hijau = Pin(27, Pin.OUT)
+led_merah = Pin(18, Pin.OUT)
 i2c = I2C(0, sda=Pin(20), scl=Pin(21), freq=100000)
 
 buzzer = PWM(Pin(13))
