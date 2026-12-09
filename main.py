@@ -6,19 +6,21 @@ import urequests
 from machine import Pin, I2C, PWM
 import dht
 
-WIFI_SSID = "apasih"        # WiFi 2,4 GHz
-WIFI_PASS = "1234567890"
+#test
 
-THINGSPEAK_API_KEY = "MI9AVI3GOYHNAQXI"
+WIFI_SSID = "H196A_58FF" # WiFi 2,4 GHz
+WIFI_PASS = "z3Gku34G"
+
+THINGSPEAK_API_KEY = "FBC009M9NW33S6PU"
 THINGSPEAK_URL = "http://api.thingspeak.com/update"
 
-TELEGRAM_TOKEN = "9290773909:AAHWOhhUCm45ewgBsy7Mh-mudVYsbw92NzM"
-TELEGRAM_CHAT_ID = "1386490464"
+TELEGRAM_TOKEN = "9251763345:AAHiyshbAKzKGL322e_QgK4zD53lNQUyhoQ"
+TELEGRAM_CHAT_ID = "6502472365"
 
 BATAS_SUHU = 32.0              # °C
-BATAS_HUM = 70.0               # %
+BATAS_HUM = 85.0               # %
 
-INTERVAL_TELEGRAM = 300         # detik, notifikasi Telegram berkala
+INTERVAL_TELEGRAM = 60         # detik, notifikasi Telegram berkala
 INTERVAL_THINGSPEAK = 20       # detik (ThingSpeak gratis minimal 15 detik)
 KIRIM_SAAT_BERUBAH = True      # True = kirim langsung saat status berubah
 BATAS_TANPA_KONEKSI = 420      # detik, restart otomatis jika tidak ada kiriman berhasil
@@ -197,8 +199,8 @@ def http_get(url, percobaan=2):
 
 def kirim_thingspeak(suhu, hum, status):
     lampu = 1 if status == "ABNORMAL" else 0    # angka untuk Lamp Indicator
-    url = "{}?api_key={}&field1={}&field2={}&field3={}&field4={}&status={}".format(
-        THINGSPEAK_URL, THINGSPEAK_API_KEY, suhu, hum, status, lampu, status)
+    url = "{}?api_key={}&field1={}&field2={}&field3={}".format(
+        THINGSPEAK_URL, THINGSPEAK_API_KEY, suhu, hum, lampu)
     kode, isi = http_get(url)
     print("ThingSpeak:", kode, isi)
     return kode == 200 and isi != "0"
